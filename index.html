@@ -1,11 +1,11 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>qyh祝我的好朋友天天开心</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>qyh祝你天天开心</title>
 <style>
 body{margin:0;background:radial-gradient(ellipse at 50% 55%,#10444a,#061728 57%,#040916);color:#ffe6ac;text-align:center}
 canvas{display:block;width:100vw;height:100dvh}
 footer{position:absolute;bottom:5%;width:100%;font:italic min(9vw,6vh) Georgia,serif;text-shadow:0 0 24px #ffc95766}
 small{display:block;font: min(4vw,2vh) sans-serif;letter-spacing:.10em;margin-top:1em}
 </style>
-<canvas></canvas><footer>Merry Christmas<small>qyh祝我的好朋友天天开心</small></footer>
+<canvas></canvas><footer>Merry Christmas<small>qyh祝你天天开心</small></footer>
 <script>
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
 const {sin,cos,random:r}=Math
@@ -64,7 +64,31 @@ frame(0)
 <audio loop autoplay preload="auto" src="bells.mp3"></audio>
 <script>
 const song=document.querySelector('audio')
-function start(){if(song.paused)song.play().catch(()=>{})}
-start()
-for(const event of ['click','touchend','keydown','WeixinJSBridgeReady'])document.addEventListener(event,start)
+</script>
+<style>
+#music{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;align-items:center;gap:7px;height:44px;padding:0 14px;color:#ffe6ac;background:#071b2ddd;border:1px solid #ffe6ac90;border-radius:24px;font:14px system-ui;cursor:pointer;touch-action:manipulation}
+#music b{font-size:20px}
+#music.active{background:#ffe6ac;color:#08252b;box-shadow:0 0 16px #ffcc6633}
+</style>
+<button id="music"><b aria-hidden="true">♫</b><span>播放音乐</span></button>
+<script>
+const btn=document.querySelector('#music')
+let manual=false
+function sync(){
+ btn.classList.toggle('active',!song.paused)
+ btn.querySelector('span').textContent=song.paused?'播放音乐':'暂停音乐'
+}
+song.onplaying=song.onpause=sync
+function playMusic(){song.play().catch(sync)}
+btn.onclick=()=>{
+ manual=true
+ if(song.paused)playMusic()
+ else song.pause()
+}
+function unlock(e){
+ if(!manual&&song.paused&&!btn.contains(e.target))playMusic()
+}
+for(const event of ['click','touchend','keydown','WeixinJSBridgeReady'])document.addEventListener(event,unlock)
+sync()
+playMusic()
 </script>
