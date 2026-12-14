@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞快乐</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 55%,#10444a,#061728 57%,#040916);color:#ffe6ac;text-align:center}
+canvas{display:block;width:100vw;height:100dvh}
+footer{position:absolute;bottom:5%;width:100%;font:italic min(9vw,6vh) Georgia,serif;text-shadow:0 0 24px #ffc95766}
+small{display:block;font: min(4vw,2vh) sans-serif;letter-spacing:.5em;margin-top:1em}
+</style>
+<canvas></canvas><footer>Merry Christmas<small>圣诞快乐</small></footer>
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
+const {sin,cos,random:r}=Math
+function resize(){
+ const d=Math.min(devicePixelRatio,2)
+ canvas.width=canvas.clientWidth*d
+ canvas.height=canvas.clientHeight*d
+ c.scale(d,d)
+}
+onresize=resize;resize()
+const snow=Array.from({length:210},()=>[r(),r(),r()*1.7+.4])
+const points=Array.from({length:3900},(_,i)=>{
+ const ribbon=i<650,h=ribbon?i/650:Math.sqrt(r())
+ const a=ribbon?h*30+r()*.09:r()*6.283
+ const radius=(9+228*h)*(ribbon?1.02:.63+.37*r())
+ const light=!ribbon&&r()<.035
+ const color=ribbon?'#ffcf75':light?['#ff354f','#ffbb36','#95cdff'][i%3]:['#0c9477','#43dba2','#b2ffce','#11836d'][i%4]
+ return {a,radius,h,color,light,size:light?4:ribbon?1.6:.5+r()*1.65}
+})
+function dot(x,y,s,color){
+ c.fillStyle=color;c.beginPath();c.arc(x,y,s,0,7);c.fill()
+}
+function frame(ms){
+ const t=ms/1000,w=canvas.clientWidth,H=canvas.clientHeight
+ c.clearRect(0,0,w,H)
+ for(const [x,y,s] of snow){
+ c.globalAlpha=s*.36
+ dot(x*w+10*sin(t+x*50),(y*H+t*s*16)%H,s,'white')
+ }
+ c.save()
+ c.translate(w/2,H*.12)
+ const scale=Math.min(w/550,H/910)
+ c.scale(scale,scale)
+ c.globalCompositeOperation='lighter'
+ for(const p of points){
+ const a=p.a+t*.34,z=cos(a),x=p.radius*sin(a),y=570*p.h+z*p.radius*.2
+ c.globalAlpha=(.63+.34*z)*(.78+.22*sin(t*3+p.a*57))
+ if(p.light){
+ c.shadowBlur=14;c.shadowColor=p.color
+ dot(x,y,5,p.color);c.shadowBlur=0
+ }
+ dot(x,y,p.size,p.light?'#fff4b1':p.color)
+ }
+ c.globalAlpha=1;c.shadowColor='#ffb638';c.shadowBlur=24+6*sin(t*3)
+ c.beginPath()
+ for(let i=0;i<10;i++){
+ const s=i%2?16:37
+ c.lineTo(s*sin(i*Math.PI/5),-s*cos(i*Math.PI/5))
+ }
+ c.fillStyle='#ffe699';c.fill();c.fill()
+ c.restore()
+ requestAnimationFrame(frame)
+}
+frame(0)
+</script>
+<style>
+details{position:fixed;top:12px;right:14px;max-width:calc(100vw - 28px);font:14px system-ui}
+summary{cursor:pointer;list-style:none;background:#061728db;border:1px solid #ffe6ac66;padding:8px 15px;border-radius:24px;width:fit-content;margin-left:auto}
+summary::-webkit-details-marker{display:none}
+details[open]{background:#061728ed;padding:8px;border-radius:18px;box-sizing:border-box}
+details[open] summary:after{content:"  ×"}
+iframe{display:block;margin:10px 0;border:0;width:min(340px,82vw);height:175px;border-radius:12px}
+a{color:inherit;font-size:13px;display:block;padding:5px}
+</style>
+<details><summary>♫　EXO · 初雪</summary>
+<iframe title="EXO 初雪 Apple Music" allow="autoplay; encrypted-media" src="https://embed.music.apple.com/us/album/the-first-snow/854908527?i=854908536"></iframe>
+<a href="https://music.apple.com/us/album/the-first-snow/854908527?i=854908536" target="_blank" rel="noopener">在 Apple Music 中打开 ↗</a></details>
