@@ -1,11 +1,11 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>圣诞快乐</title>
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>qyh祝我的好朋友天天开心</title>
 <style>
 body{margin:0;background:radial-gradient(ellipse at 50% 55%,#10444a,#061728 57%,#040916);color:#ffe6ac;text-align:center}
 canvas{display:block;width:100vw;height:100dvh}
 footer{position:absolute;bottom:5%;width:100%;font:italic min(9vw,6vh) Georgia,serif;text-shadow:0 0 24px #ffc95766}
-small{display:block;font: min(4vw,2vh) sans-serif;letter-spacing:.5em;margin-top:1em}
+small{display:block;font: min(4vw,2vh) sans-serif;letter-spacing:.10em;margin-top:1em}
 </style>
-<canvas></canvas><footer>Merry Christmas<small>圣诞快乐</small></footer>
+<canvas></canvas><footer>Merry Christmas<small>qyh祝我的好朋友天天开心</small></footer>
 <script>
 const canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
 const {sin,cos,random:r}=Math
@@ -61,15 +61,10 @@ function frame(ms){
 }
 frame(0)
 </script>
-<style>
-details{position:fixed;top:12px;right:14px;max-width:calc(100vw - 28px);font:14px system-ui}
-summary{cursor:pointer;list-style:none;background:#061728db;border:1px solid #ffe6ac66;padding:8px 15px;border-radius:24px;width:fit-content;margin-left:auto}
-summary::-webkit-details-marker{display:none}
-details[open]{background:#061728ed;padding:8px;border-radius:18px;box-sizing:border-box}
-details[open] summary:after{content:"  ×"}
-iframe{display:block;margin:10px 0;border:0;width:min(340px,82vw);height:175px;border-radius:12px}
-a{color:inherit;font-size:13px;display:block;padding:5px}
-</style>
-<details><summary>♫　EXO · 初雪</summary>
-<iframe title="EXO 初雪 Apple Music" allow="autoplay; encrypted-media" src="https://embed.music.apple.com/us/album/the-first-snow/854908527?i=854908536"></iframe>
-<a href="https://music.apple.com/us/album/the-first-snow/854908527?i=854908536" target="_blank" rel="noopener">在 Apple Music 中打开 ↗</a></details>
+<audio loop autoplay preload="auto" src="bells.mp3"></audio>
+<script>
+const song=document.querySelector('audio')
+function start(){if(song.paused)song.play().catch(()=>{})}
+start()
+for(const event of ['click','touchend','keydown','WeixinJSBridgeReady'])document.addEventListener(event,start)
+</script>
